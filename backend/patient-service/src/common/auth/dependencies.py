@@ -1,10 +1,11 @@
-from fastapi import Depends, HTTPException, status
 from collections.abc import Callable
+
+from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from src.common.auth.jwt import authenticateUser
-from src.common.interfaces.jwt_playload_interface import JwtPayload
 from src.common.enums.user_enums import UserRole
+from src.common.interfaces.jwt_playload_interface import JwtPayload
 
 bearerScheme = HTTPBearer()
 
@@ -17,7 +18,6 @@ async def getCurrentUser(
     return await authenticateUser(credentials.credentials)
 
 
-
 # * Verify Role Access
 def requireRoles(*allowedRoles: UserRole) -> Callable:
 
@@ -26,7 +26,6 @@ def requireRoles(*allowedRoles: UserRole) -> Callable:
     ) -> JwtPayload:
 
         if currentUser.role not in allowedRoles:
-
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="You are not authorized to access this resource.",
@@ -35,4 +34,3 @@ def requireRoles(*allowedRoles: UserRole) -> Callable:
         return currentUser
 
     return roleChecker
-

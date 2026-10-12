@@ -18,7 +18,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 @_typing.final
 class PatientProfileReq(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
+    DESCRIPTOR: _descriptor.Descriptor  # pyright: ignore[reportIncompatibleVariableOverride]
 
     PATIENTPRIMARYKEY_FIELD_NUMBER: _builtins.int
     PATIENTID_FIELD_NUMBER: _builtins.int
@@ -57,7 +57,7 @@ Global___PatientProfileReq: _TypeAlias = PatientProfileReq  # noqa: Y015
 
 @_typing.final
 class PatientProfileRes(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
+    DESCRIPTOR: _descriptor.Descriptor  # pyright: ignore[reportIncompatibleVariableOverride]
 
     PATIENTID_FIELD_NUMBER: _builtins.int
     patientId: _builtins.str

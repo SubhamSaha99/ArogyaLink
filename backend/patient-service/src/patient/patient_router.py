@@ -1,22 +1,23 @@
 from typing import Annotated
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, Request
+
+from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile
 from fastapi.params import Body, File
 
-from src.common.interfaces.jwt_playload_interface import JwtPayload
 from src.common.auth.dependencies import requireRoles
+from src.common.enums.user_enums import UserRole
+from src.common.interfaces.jwt_playload_interface import JwtPayload
 from src.patient.patient_dto import (
     GetPatientDetailsDto,
-    PatientProfileDetailsDto,
-    GetPatientsListDto,
-    UpdateMedicationsDto,
     GetPatientMedicalRecordsDto,
+    GetPatientsListDto,
+    PatientProfileDetailsDto,
+    UpdateMedicationsDto,
+)
+from src.patient.patient_multipart_parser import (
+    parseMedicalDocumentsForm,
+    parseMedicalRecordForm,
 )
 from src.patient.patient_service import PatientService
-from src.common.enums.user_enums import UserRole
-from src.patient.patient_multipart_parser import (
-    parseMedicalRecordForm,
-    parseMedicalDocumentsForm,
-)
 
 router = APIRouter(
     prefix="/patient",
@@ -177,7 +178,6 @@ async def createPatientMedicalRecord(
 
     match user.role:
         case UserRole.DOCTOR:
-
             doctorPrimaryKey = user.userPrimaryKey
             doctorId = user.userBusinessId
 
@@ -186,7 +186,6 @@ async def createPatientMedicalRecord(
             healthInstituteId = medicalRecordRequest.healthInstituteId
 
         case UserRole.HEALTH_INSTITUTE:
-
             healthInstitutePrimaryKey = user.userPrimaryKey
             healthInstituteId = user.userBusinessId
 

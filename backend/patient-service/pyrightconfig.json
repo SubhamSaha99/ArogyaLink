@@ -1,0 +1,16 @@
+{
+    "include": ["."],
+    "exclude": [
+        "**/__pycache__",
+        "**/.venv",
+        "**/venv",
+        "**/migrations",
+        "**/node_modules",
+    ],
+    "typeCheckingMode": "standard",
+    "pythonVersion": "3.14",
+    "pythonPlatform": "Linux",
+    "useLibraryCodeForTypes": true,
+    "reportMissingImports": "error",
+    "reportMissingTypeStubs": "none",
+}
