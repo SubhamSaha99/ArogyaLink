@@ -1,0 +1,1 @@
+ArogyaLink is a centralized, interoperable healthcare platform that enables patients and authorized healthcare providers to securely access, manage, and share medical histories, prescriptions, diagnostic reports, drug allergies, and medication records across multiple hospitals, ensuring seamless continuity of care.
